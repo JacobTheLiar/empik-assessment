@@ -46,6 +46,10 @@ cd source && ./start-podman-dev.sh
 
 ## Proces tworzenia aplikacji
 
+Do generowania commit message użyta wtyczka AI-Assist od JetBrains - przyspiesza proces tworzenia commitów, 
+jedyne miejsce, gdzie użyłem wsparcia AI by przyspieszyć proces pisania treści commit w zadowolający sposób.   
+Jako wsad użyłem wytycznych ze strony https://www.conventionalcommits.org/en/v1.0.0/
+
 
 ### Przygotowanie środowiska kontenerowego
 
