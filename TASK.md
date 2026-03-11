@@ -1,4 +1,4 @@
-# Zadanie rekrutacyjne backend
+`# Zadanie rekrutacyjne backend
 
 Celem zadania jest zaprojektowanie i zaimplementowanie REST-owego serwisu odpowiedzialnego za
 zarządzanie kuponami rabatowymi. System powinien udostępniać następujące funkcjonalności:
@@ -45,4 +45,4 @@ Cenimy przejrzystość, czytelność i jakość kodu, a także uwzględnienie ko
 
 Zależy nam na tym, aby kod był tworzony samodzielnie, bez wspomagania sztuczną inteligencją.
 
-Prosimy o umieszczenie projektu na dowolnym repozytorium i udostępnienie nam linku.
+Prosimy o umieszczenie projektu na dowolnym repozytorium i udostępnienie nam linku.`

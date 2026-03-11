@@ -37,7 +37,7 @@ Przed pierwszym uruchomieniem należy dać uprawnienie uruchamiania
 chmod +x source/start-podman-dev.sh
 ```
 
-następnie można uruchomić 
+Następnie można uruchomić poleceniem 
 
 ```shell
 cd source && ./start-podman-dev.sh
@@ -50,6 +50,9 @@ Do generowania commit message użyta wtyczka AI-Assist od JetBrains - przyspiesz
 jedyne miejsce, gdzie użyłem wsparcia AI by przyspieszyć proces pisania treści commit w zadowolający sposób.   
 Jako wsad użyłem wytycznych ze strony https://www.conventionalcommits.org/en/v1.0.0/
 
+
+Budowanie środowiska zacznę od dołu, czyli podejście BOTTOM TOP. To podejście pozwala mi na budowę aplikacji 
+z gotowymi elementami do wstrzyknięcia i pracy. 
 
 ### Przygotowanie środowiska kontenerowego
 
@@ -83,4 +86,21 @@ Dodano zależności
 - Flyway - biblioteka do migracji baz danych
 - Validation API - biblioteka do walidacji danych
 - SpringDoc OpenAPI - biblioteka do generowania dokumentacji API
+
+
+### Schemat bazy
+
+Założenia tabela z kuponami przechowuje:
+- kod kuponu, ze znormalizowana wartością (użyty trigger) oraz check na kod literowo-cyfrowy 
+- liczbę dostępnych kuponów w obiegu z warunkiem na przynajmniej jeden kod 
+- kod kraju, którego dotyczy kod z constraint dla dwuliterowych kodów  
+- timestamp utworzenia domyślnie dataczas wstawienia
+
+Do tego tabela użyć kuponów
+- nazwa kuponu klucz do tabeli z kuponami
+- user_id - identyfikator użytkownika, który użył kuponu 
+- oraz timestamp - dla celów ewentualnych raportów 
+
+schemat
+![img.png](source/assets/img.png)
 
