@@ -104,3 +104,8 @@ Do tego tabela użyć kuponów
 schemat
 ![img.png](source/assets/img.png)
 
+### Repozytorium 
+
+Encje stworzone przy użyciu narzędzia IDE (Create JPA Entities from DB)
+Przygotowanie repozytoriów oraz ich metod niezbędnych do obsługi zadania 
+
