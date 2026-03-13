@@ -1,7 +1,6 @@
 package com.empik.msc.service;
 
 import com.empik.msc.common.CountryCodeService;
-import com.empik.msc.common.RealIpComponent;
 import com.empik.msc.dto.CreateCouponRequest;
 import com.empik.msc.dto.CreateCouponResponse;
 import com.empik.msc.dto.RegisterUseRequest;
@@ -32,7 +31,7 @@ public class CouponService {
     public CreateCouponResponse createCoupon(CreateCouponRequest request) {
         String couponName = request.name().toUpperCase();
         return Optional.of(request)
-                .filter(req -> !couponRepository.existsByName(couponName))
+                .filter(_ -> !couponRepository.existsByName(couponName))
                 .map(couponMapper::toEntity)
                 .map(couponRepository::save)
                 .map(couponMapper::toResponse)
@@ -49,7 +48,7 @@ public class CouponService {
 
         return Optional.of(request)
                 .filter(req -> !couponUsageRepository.existsByIdCouponNameAndIdUserId(couponName, req.userId()))
-                .filter(req -> couponUsageRepository.countByIdCouponName(couponName) < coupon.getMaxUsage())
+                .filter(_ -> couponUsageRepository.countByIdCouponName(couponName) < coupon.getMaxUsage())
                 .map(couponUsageMapper::toEntity)
                 .map(couponUsageRepository::save)
                 .map(couponUsageMapper::toResponse)
