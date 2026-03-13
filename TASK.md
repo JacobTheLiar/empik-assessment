@@ -28,7 +28,7 @@ powinien zawierać identyfikator użytkownika (dowolny) oraz kod kuponu do wykor
 
 Rozwiązanie powinno byś skalowalne. Dane powinny być zapisywane w bazie danych. Serwis
 powinien być zaimplementowany w Java lub Kotlin. Projekt powinien być możliwy do zbudowania za
-pomocą Maven lub Gradle. Możesz wspierać się dowolnymi,darmowymi, łatwo dostępnymi
+pomocą Maven lub Gradle. Możesz wspierać się dowolnymi, darmowymi, łatwo dostępnymi
 technologiami (silniki BD, biblioteki, frameworki).
 
 Przygotowując rozwiązanie zadania, pamiętaj, że zależy nam nie tylko na działającym kodzie, ale

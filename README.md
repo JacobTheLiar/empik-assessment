@@ -106,6 +106,35 @@ schemat
 
 ### Repozytorium 
 
-Encje stworzone przy użyciu narzędzia IDE (Create JPA Entities from DB)
-Przygotowanie repozytoriów oraz ich metod niezbędnych do obsługi zadania 
+By zwalczyć race condition przy użyciu kuponu zastosowałem SELECT FOR UPDATE
+z użyciem `@Lock(LockModeType.PESSIMISTIC_WRITE)`, blokuje wiersz kuponu
+do czasu zakończenia bieżącej transakcji, uniemożliwiając równoczesne
+przekroczenie limitu użyć. Dodatkową ochroną jest unique constraint na
+tabeli `coupon_usages`.
 
+https://www.baeldung.com/jpa-pessimistic-locking
+https://beratyesbek.medium.com/pessimistic-and-optimistic-locking-in-jpa-spring-boot-aa59f2b906fa
+
+
+### Serwis
+
+W serwisie podczas tworzenia kuponu sprawdzamy, czy istnieje. Jak nie to dodajemy, 
+w innym przypadku rzucamy wyjątkiem.
+
+W serwisie podczas rejestracji użycia kuponu transakcja blokuje nasz wiersz kuponu.
+Sprawdzamy, czy kupon jest dostępny w naszej lokalizacji, gdy nie leci wyjatek.
+Dalej dla istniejącego kuponu sprawdzamy czy zostały wolne użycia 
+i czy nie został użyty przez wskazanego usera. Jak wszystko się zgadza zapisujemy 
+użycie inaczej wyjątek
+
+#### Wyjatki
+Wszystkie wyjątki są łapane przez globalny handler wyjątków.
+
+#### Maperry
+
+osobna klasa mapperów
+
+### Controller
+
+Standardowy kontroler z minimalną ilością kodu. W obu przypadkach tworzymy zasób stad kod 201, 
+oba przez POST.  

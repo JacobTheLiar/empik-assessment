@@ -38,7 +38,7 @@ services:
       - "8080:8080"
     depends_on:
       db:
-        condition: service_started
+        condition: service_healthy
     networks:
       - msc-network
 
