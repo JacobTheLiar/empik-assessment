@@ -138,3 +138,11 @@ osobna klasa mapperów
 
 Standardowy kontroler z minimalną ilością kodu. W obu przypadkach tworzymy zasób stad kod 201, 
 oba przez POST.  
+
+
+### Serwis do pobierania IP -> countryCode
+
+Serwis używający IP-API do pobierania `countryCode` z adresu IP
+
+https://medium.com/@AlexanderObregon/client-ip-address-tracking-in-spring-boot-apis-358bde38296f
+https://ip-api.com/docs/api:json

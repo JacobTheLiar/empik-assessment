@@ -1,5 +1,7 @@
 package com.empik.msc.service;
 
+import com.empik.msc.common.CountryCodeService;
+import com.empik.msc.common.RealIpComponent;
 import com.empik.msc.dto.CreateCouponRequest;
 import com.empik.msc.dto.CreateCouponResponse;
 import com.empik.msc.dto.RegisterUseRequest;
@@ -9,6 +11,7 @@ import com.empik.msc.mapper.CouponMapper;
 import com.empik.msc.mapper.CouponUsageMapper;
 import com.empik.msc.repository.CouponRepository;
 import com.empik.msc.repository.CouponUsageRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +26,7 @@ public class CouponService {
     private final CouponUsageRepository couponUsageRepository;
     private final CouponMapper couponMapper;
     private final CouponUsageMapper couponUsageMapper;
+    private final CountryCodeService countryCodeService;
 
     @Transactional
     public CreateCouponResponse createCoupon(CreateCouponRequest request) {
@@ -36,16 +40,16 @@ public class CouponService {
     }
 
     @Transactional()
-    public RegisterUseResponse registerUse(RegisterUseRequest request) {
+    public RegisterUseResponse registerUse(RegisterUseRequest request, HttpServletRequest httpRequest) {
         String couponName = request.couponName().toUpperCase();
         Coupon coupon = couponRepository
                 .findByName(couponName)
-                .filter(c -> true) // check is valid ip
+                .filter(c -> c.getCountryCode().equals(countryCodeService.getCountryCode(httpRequest)))
                 .orElseThrow(() -> new CouponNotExistException(couponName));
 
         return Optional.of(request)
-                .filter(req -> !couponUsageRepository.existsByIdCouponNameAndIdUserId(req.couponName(), req.userId()))
-                .filter(req -> couponUsageRepository.countByIdCouponName(req.couponName()) < coupon.getMaxUsage())
+                .filter(req -> !couponUsageRepository.existsByIdCouponNameAndIdUserId(couponName, req.userId()))
+                .filter(req -> couponUsageRepository.countByIdCouponName(couponName) < coupon.getMaxUsage())
                 .map(couponUsageMapper::toEntity)
                 .map(couponUsageRepository::save)
                 .map(couponUsageMapper::toResponse)
