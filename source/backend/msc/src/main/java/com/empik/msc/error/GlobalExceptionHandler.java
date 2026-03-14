@@ -1,7 +1,9 @@
 package com.empik.msc.error;
 
 import com.empik.msc.service.CouponAlreadyExistsException;
+import com.empik.msc.service.CouponAlreadyUsedException;
 import com.empik.msc.service.CouponNotAvailableException;
+import com.empik.msc.service.CouponNotAvailableInCountryException;
 import com.empik.msc.service.CouponNotExistException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -20,7 +22,39 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
 
     public static final String BAD_REQUEST = "Bad Request";
+    public static final String CONFLICT = "Conflict";
 
+    @ExceptionHandler(CouponAlreadyUsedException.class)
+    public ResponseEntity<ErrorResponse> handleCouponAlreadyExistsException(
+            CouponAlreadyUsedException ex, HttpServletRequest request) {
+        log.warn("Coupon is used by user : {}", ex.getMessage());
+
+        ErrorResponse error = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.CONFLICT.value(),
+                CONFLICT,
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
+
+    @ExceptionHandler(CouponNotAvailableInCountryException.class)
+    public ResponseEntity<ErrorResponse> handleCouponAlreadyExistsException(
+            CouponNotAvailableInCountryException ex, HttpServletRequest request) {
+        log.warn("Coupon is not available in this country : {}", ex.getMessage());
+
+        ErrorResponse error = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.CONFLICT.value(),
+                CONFLICT,
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
 
     @ExceptionHandler(CouponNotExistException.class)
     public ResponseEntity<ErrorResponse> handleCouponAlreadyExistsException(
@@ -46,7 +80,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 Instant.now(),
                 HttpStatus.CONFLICT.value(),
-                "Conflict",
+                CONFLICT,
                 ex.getMessage(),
                 request.getRequestURI()
         );
@@ -62,7 +96,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 Instant.now(),
                 HttpStatus.CONFLICT.value(),
-                "Conflict",
+                CONFLICT,
                 ex.getMessage(),
                 request.getRequestURI()
         );
