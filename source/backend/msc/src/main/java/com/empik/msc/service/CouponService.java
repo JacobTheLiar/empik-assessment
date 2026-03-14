@@ -54,8 +54,8 @@ public class CouponService {
                 });
 
         if (!isCouponAvailableInCountry(coupon, httpRequest)){
-            log.warn("Coupon {} is not available in country {}", couponName, coupon.getCountryCode());
-            throw new CouponNotAvailableInCountryException(couponName, coupon.getCountryCode());
+            log.warn("Coupon {} is not available in country", couponName);
+            throw new CouponNotAvailableInCountryException(couponName);
         }
 
         if (isCouponUsedByUserId(couponName, request)){

@@ -146,3 +146,20 @@ Serwis używający IP-API do pobierania `countryCode` z adresu IP
 
 https://medium.com/@AlexanderObregon/client-ip-address-tracking-in-spring-boot-apis-358bde38296f
 https://ip-api.com/docs/api:json
+
+
+## Testy
+
+Projekt zawiera testy jednostkowe pokrywające główną logikę biznesową aplikacji.
+
+Testy serwisu `CouponServiceTest` weryfikują wszystkie ścieżki wykonania:
+tworzenie kuponu, obsługę duplikatów, rejestrację użycia oraz przypadki błędne.
+
+Testy komponentu `RealIpComponentTest` weryfikują poprawne wyciąganie adresu IP
+klienta z nagłówków HTTP z uwzględnieniem przypadków brzegowych.
+
+Uruchomienie testów:
+```shell
+cd source/backend/msc && mvn test
+```
+
