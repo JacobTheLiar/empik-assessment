@@ -19,7 +19,7 @@ class RealIpComponentTest {
     @Mock
     private HttpServletRequest request;
 
-    private RealIpComponent component = new RealIpComponent();
+    private final RealIpComponent component = new RealIpComponent();
 
     @Test
     void extractsFirstIpFromXForwardedFor_whenHeaderContainsMultipleIps() {

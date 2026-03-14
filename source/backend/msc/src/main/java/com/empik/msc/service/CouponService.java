@@ -32,12 +32,12 @@ public class CouponService {
     @Transactional
     public CreateCouponResponse createCoupon(CreateCouponRequest request) {
         String couponName = request.name().toUpperCase();
-        log.info("Registering coupon with name {}}",  couponName);
+        log.info("Registering coupon with name {}",  couponName);
 
         return Optional.of(request)
                 .filter(_ -> !couponRepository.existsByName(couponName))
                 .map(couponMapper::toEntity)
-                .map(couponRepository::save)
+                .map(couponRepository::saveAndFlush)
                 .map(couponMapper::toResponse)
                 .orElseThrow(() -> new CouponAlreadyExistsException(couponName));
     }

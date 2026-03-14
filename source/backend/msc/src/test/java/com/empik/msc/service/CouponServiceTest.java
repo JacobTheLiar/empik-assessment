@@ -58,7 +58,7 @@ class CouponServiceTest {
         var response = new CreateCouponResponse(COUPON_NAME, MAX_USAGE, COUNTRY_CODE, Instant.now());
         when(couponRepository.existsByName(COUPON_NAME)).thenReturn(false);
         when(couponMapper.toEntity(request)).thenReturn(couponEntity);
-        when(couponRepository.save(couponEntity)).thenReturn(couponEntity);
+        when(couponRepository.saveAndFlush(couponEntity)).thenReturn(couponEntity);
         when(couponMapper.toResponse(couponEntity)).thenReturn(response);
         // when
         var result = couponService.createCoupon(request);
@@ -135,7 +135,7 @@ class CouponServiceTest {
         // when
         var result = assertThrows(CouponAlreadyUsedException.class, () -> couponService.registerUse(request, httpRequest));
         // then
-        assertEquals("Coupon with name " + COUPON_NAME + " is already used by userId" + USER_ID, result.getMessage());
+        assertEquals("Coupon with name " + COUPON_NAME + " is already used by userId " + USER_ID, result.getMessage());
     }
 
     @Test

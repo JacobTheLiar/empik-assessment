@@ -163,3 +163,11 @@ Uruchomienie testów:
 cd source/backend/msc && mvn test
 ```
 
+## Znane ograniczenia środowiska lokalnego
+
+Funkcjonalność ograniczenia użycia kuponu do kraju (na podstawie adresu IP) nie działa poprawnie 
+w środowisku lokalnym/kontenerowym. Requesty przychodzą z prywatnych adresów IP (np. 10.x.x.x), 
+które ip-api.com zwraca jako pusty obiekt bez kodu kraju, co powoduje odrzucenie żądania.
+
+W środowisku produkcyjnym za reverse proxy z poprawnie ustawionym nagłówkiem
+X-Forwarded-For funkcjonalność działa zgodnie z założeniami.
